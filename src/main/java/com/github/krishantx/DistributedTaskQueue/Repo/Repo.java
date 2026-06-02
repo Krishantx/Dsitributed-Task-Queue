@@ -7,5 +7,5 @@ import com.github.krishantx.DistributedTaskQueue.Model.TaskModel;
 
 @Repository
 public interface Repo extends JpaRepository<TaskModel, Integer> {
-    public TaskModel findTopByOrderByPriorityDesc();
+    public TaskModel findTopByOrderByQueueValueDesc();
 }

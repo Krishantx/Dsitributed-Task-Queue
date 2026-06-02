@@ -11,7 +11,7 @@ public class TaskModel {
     @GeneratedValue(strategy=GenerationType.IDENTITY)
     private int taskId;
     private String payload;
-    private String priority;
+    private int priority;
     private long queueValue;
     private long timestamp;
 
@@ -39,10 +39,10 @@ public class TaskModel {
     public void setPayload(String payload) {
         this.payload = payload;
     }
-    public String getPriority() {
+    public int getPriority() {
         return priority;
     }
-    public void setPriority(String priority) {
+    public void setPriority(int priority) {
         this.priority = priority;
     }
 
