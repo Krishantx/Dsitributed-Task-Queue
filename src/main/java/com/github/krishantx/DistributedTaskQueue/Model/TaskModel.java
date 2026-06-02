@@ -14,6 +14,7 @@ public class TaskModel {
     private int priority;
     private long queueValue;
     private long timestamp;
+    private String status;
 
     public long getQueueValue() {
         return queueValue;
@@ -44,6 +45,12 @@ public class TaskModel {
     }
     public void setPriority(int priority) {
         this.priority = priority;
+    }
+    public String getStatus() {
+        return status;
+    }
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     
