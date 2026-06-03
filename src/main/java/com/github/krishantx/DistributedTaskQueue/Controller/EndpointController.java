@@ -20,13 +20,15 @@ public class EndpointController {
 
 
   @GetMapping("/nextTask")
-  public TaskModel nextTask(HttpServletRequest request) {
-      return service.nextTask();
+  public ResponseEntity<?> nextTask(HttpServletRequest request) {
+      TaskModel nextTask = service.nextTask();
+      return ResponseEntity.status(200).body(nextTask);
   }
 
     @PostMapping("/queueTask")
     public ResponseEntity<?> queueTask(@RequestBody TaskModel taskModel) {
-      return ResponseEntity.status(200).body(taskModel);
+      TaskModel task = service.queueTask(taskModel);
+      return ResponseEntity.status(200).body(task);
     }
 
     @GetMapping("/status/{id}")

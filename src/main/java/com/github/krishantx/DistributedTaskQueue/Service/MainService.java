@@ -3,7 +3,9 @@ package com.github.krishantx.DistributedTaskQueue.Service;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.github.krishantx.DistributedTaskQueue.Enums.TaskStatus;
 import com.github.krishantx.DistributedTaskQueue.Model.TaskModel;
 import com.github.krishantx.DistributedTaskQueue.Repo.Repo;
 
@@ -13,6 +15,7 @@ public class MainService {
     private Repo repo;
 
     //TODO - Implement row locking mechanism
+    @Transactional
     public TaskModel nextTask() {
         Optional<TaskModel> taskModel = repo.findTopByOrderByQueueValueDesc();
         if (taskModel.isEmpty())
@@ -21,9 +24,10 @@ public class MainService {
     }
 
     public TaskModel queueTask(TaskModel taskModel) {
-        long fpt = (60*2) * (taskModel.getPriority() - 1) - taskModel.getTimestamp(); 
+        int weight = 120; //seconds before priorities get increased..
+        long fpt = (weight) * (taskModel.getPriority() - 1) - taskModel.getTimestamp(); 
         taskModel.setQueueValue(fpt);
-        taskModel.setStatus("QUEUED");
+        taskModel.setStatus(TaskStatus.QUEUED);
         repo.save(taskModel);
         return taskModel;
     }

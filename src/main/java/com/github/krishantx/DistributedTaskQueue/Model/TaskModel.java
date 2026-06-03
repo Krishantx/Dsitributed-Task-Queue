@@ -1,5 +1,7 @@
 package com.github.krishantx.DistributedTaskQueue.Model;
 
+import com.github.krishantx.DistributedTaskQueue.Enums.TaskStatus;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -14,7 +16,7 @@ public class TaskModel {
     private int priority;
     private long queueValue;
     private long timestamp;
-    private String status;
+    private TaskStatus status;
 
     public long getQueueValue() {
         return queueValue;
@@ -46,10 +48,10 @@ public class TaskModel {
     public void setPriority(int priority) {
         this.priority = priority;
     }
-    public String getStatus() {
+    public TaskStatus getStatus() {
         return status;
     }
-    public void setStatus(String status) {
+    public void setStatus(TaskStatus status) {
         this.status = status;
     }
 
