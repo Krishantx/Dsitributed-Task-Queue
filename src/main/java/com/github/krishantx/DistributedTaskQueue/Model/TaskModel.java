@@ -3,6 +3,8 @@ package com.github.krishantx.DistributedTaskQueue.Model;
 import com.github.krishantx.DistributedTaskQueue.Enums.TaskStatus;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -16,6 +18,8 @@ public class TaskModel {
     private int priority;
     private long queueValue;
     private long timestamp;
+    
+    @Enumerated(EnumType.STRING)
     private TaskStatus status;
 
     public long getQueueValue() {
